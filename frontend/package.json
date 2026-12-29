@@ -40,7 +40,7 @@
 		"@fontsource/fira-mono": "^4.5.0",
 		"axios": "^1.8.2",
 		"cookie": "^0.7.0",
-		"moment": "^2.29.4",
+		"moment": "^2.31.0",
 		"svelte-inview": "^4.0.4",
 		"svelte-select": "^5.7.0"
 	},
