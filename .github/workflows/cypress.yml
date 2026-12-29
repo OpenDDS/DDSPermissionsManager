@@ -24,26 +24,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Set up JDK 11
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
           java-version: '11'
           distribution: 'temurin'
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+      # Finish installing and building the frontend before the server and Cypress start
+      - name: Build the server
+        env:
+          MICRONAUT_ENVIRONMENTS: h2,dev,dev-data
+        run: ./gradlew app:classes
       - name: Run the server with Gradle
         env:
           MICRONAUT_ENVIRONMENTS: h2,dev,dev-data
         run: |
           ./gradlew app:run &
       - name: Cypress run
-        uses: cypress-io/github-action@v4
+        uses: cypress-io/github-action@v7
         # env:
         #   DEBUG: 'cypress:*'
         with:
+          install: false
           working-directory: ./frontend
-          wait-on: 'http://localhost:8080'
-      - uses: actions/upload-artifact@v3
+          wait-on: 'http://127.0.0.1:8080'
+          wait-on-timeout: 180
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: cypress-videos
-          path: frontend/cypress/videos/
+          name: cypress-results
+          path: |
+            frontend/cypress/videos/
+            frontend/cypress/screenshots/
