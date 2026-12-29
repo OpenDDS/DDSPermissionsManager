@@ -39,3 +39,9 @@ permissions-manager:
     is-admin: true
   websockets:
     broadcast-changes: true
+---
+test-resources:
+  containers:
+    # mysql:latest does not start with the config file Testcontainers supplies
+    mysql:
+      image-name: mysql:8.4

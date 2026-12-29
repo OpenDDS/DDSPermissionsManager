@@ -65,6 +65,9 @@ dependencies {
     implementation("com.google.cloud:google-cloud-secretmanager:2.12.0")
 //    nativeImageCompileOnly("com.google.cloud:native-image-support")
 
+    // Testcontainers before 1.21.4 can't talk to current Docker versions
+    testResourcesService(platform("org.testcontainers:testcontainers-bom:1.21.4"))
+
     String databaseSelection = System.getenv("DPM_DATABASE_DEPENDENCY")
     String mnEnvs = System.getenv("MICRONAUT_ENVIRONMENTS")
     if (databaseSelection != null) {
